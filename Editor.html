@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <style>
+    /* CSS */
+  </style>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 28 28">
+            <rect x="2" y="5" width="24" height="18" rx="4" />
+            <path d="M7 10h1m5 0h1m5 0h1M7 14h1m5 0h1m5 0h1M10 18h8" />
+          </svg>
+        </div>
+        ManyKeys<small id="engine"></small>
+      </div>
+      <div class="actions">
+        <button class="flat" id="importer">导入</button><button class="flat" id="exporter">导出</button>
+        <div class="sep"></div>
+        <button id="try">试用 15 秒</button><button class="primary" id="apply">应用到系统</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar top">
+      <div class="tabs" id="tabs"></div>
+      <div class="row">
+        <small id="draft">本地草稿</small><button id="undo" class="flat">撤销</button
+        ><button id="original" class="flat">原始键位</button>
+      </div>
+    </div>
+    <div id="setup">
+      <div class="row"><button id="settings">键盘设置</button><span id="connection"></span></div>
+      <button id="add">＋ 添加键盘</button>
+    </div>
+    <div class="stage">
+      <div id="board"></div>
+      <div class="legend">
+        <span><i></i>当前选中</span><span><i></i>已映射</span><span><i></i>设备功能键</span>
+      </div>
+    </div>
+    <div class="columns">
+      <section class="panel">
+        <div class="bar">
+          <h2>编辑按键</h2>
+          <button class="flat" id="remove">恢复原键</button>
+        </div>
+        <div class="edit">
+          <button class="field" id="sourceBox"><small id="sourceLabel"></small><b id="source"></b></button
+          ><span id="arrow"></span><button class="field" id="target"><small>映射到</small><b></b></button>
+        </div>
+        <div class="bar"><small>常用按键</small><button class="flat" id="combo">录入组合键</button></div>
+        <div class="chips" id="quick"></div>
+      </section>
+      <section class="panel">
+        <div class="bar">
+          <h2 id="title"></h2>
+          <div>
+            <button id="newRule" class="flat">＋ 添加映射</button
+            ><button id="clear" class="flat">清空本键盘</button>
+          </div>
+        </div>
+        <div id="list"></div>
+      </section>
+    </div>
+    <div class="bar" style="margin: -12px 0 20px">
+      <small>Fn 与设备切换由固件处理。功能键仅在键盘发送对应的 F 键时生效。</small
+      ><button class="flat" id="rollback">回退系统配置</button>
+    </div>
+  </main>
+  <dialog id="device">
+    <div class="bar">
+      <h2 id="deviceTitle">添加键盘</h2>
+      <button class="flat" onclick="this.closest('dialog').close()">关闭</button>
+    </div>
+    <label>配置名称<input id="nickname" maxlength="40" placeholder="例如 左手键盘" /></label>
+    <div class="bar"><label for="physical">绑定设备</label><button id="identify">按键识别</button></div>
+    <select id="physical"></select>
+    <div class="muted" id="path"></div>
+    <label
+      >编辑方式<select id="layout">
+        <option value="list">通用键盘 · 列表</option>
+        <option value="K380">罗技 K380 · 键位图</option>
+        <option value="K780">罗技 K780 · 键位图</option>
+      </select></label
+    >
+    <p id="deviceError"></p>
+    <div class="bar">
+      <button class="flat" id="forget">移除配置</button><button class="primary" id="bind">保存到草稿</button>
+    </div>
+  </dialog>
+  <dialog id="picker">
+    <div class="bar">
+      <h2>选择目标按键</h2>
+      <button class="flat" onclick="this.closest('dialog').close()">关闭</button>
+    </div>
+    <input id="search" placeholder="搜索按键，如 Home、F13、左 Win" />
+    <div id="choices"></div>
+    <hr style="border: 0; border-top: 1px solid #eee" />
+    <div class="bar">
+      <button id="record">录入组合键</button>
+      <div id="rec"></div>
+      <button id="use" class="primary">使用</button>
+    </div>
+    <small id="hint">也可以直接选择上方的单个按键。</small>
+  </dialog>
+  <dialog id="confirm">
+    <h2 id="question"></h2>
+    <p id="summary"></p>
+    <p id="warning"></p>
+    <div class="row" style="justify-content: flex-end">
+      <button onclick="this.closest('dialog').close()">取消</button
+      ><button class="primary" id="yes">确认</button>
+    </div>
+  </dialog>
+  <div hidden id="toast"></div>
+  <script>
+    window.onerror = (message, url, line) => chrome.webview.postMessage({ op: 'fail', message, line })
+  </script>
+  <script>
+    /* JS */
+  </script>
+</html>

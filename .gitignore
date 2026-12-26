@@ -1,0 +1,16 @@
+bin/
+obj/
+results/
+artifacts/
+tools/
+*.lnk
+*.user
+.vs/
+.vscode/
+.idea/
+380.pdf
+780.pdf
+workspace.json
+editor-path.txt
+draft.json
+*.bound.json

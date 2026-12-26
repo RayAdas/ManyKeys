@@ -1,0 +1,15 @@
+{
+  "Version": 2,
+  "Name": "ManyKeys K780 + K380",
+  "Layers": ["Base"],
+  "Global": { "Name": "All keyboards", "Rules": [] },
+  "Keyboards": [
+    { "Name": "K780", "Rules": [] },
+    { "Name": "K380", "Rules": [
+      { "Key": "11", "Mode": "Remap", "Output": "E0:5B" },
+      { "Key": "15", "Mode": "Remap", "Output": "E0:49" },
+      { "Key": "22", "Mode": "Remap", "Output": "E0:47" },
+      { "Key": "30", "Mode": "Remap", "Output": "E0:51" }
+    ] }
+  ]
+}
